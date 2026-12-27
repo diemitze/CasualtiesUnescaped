@@ -16,7 +16,7 @@ Casualties Unescaped brings the health system of **Casualties: Unknown** to Tark
 
 #### ![](https://github.com/harmonyzt/CasualtiesUnescaped/blob/main/Resources/Icons/lastleg.png?raw=true) Features
 
-- **Dying takes time** - critical damage leaves you on the ground instead of ending the raid instantly. 
+- **Dying Mechanics** - any damage that was supposed to kill you, leaves you on the ground instead of ending the raid instantly. And if you're lucky, you'll get up.
 - **Blood loss** - Bleeding drains your blood and not your limbs. You can make sense of what happens when your blood volume is too low.
 - **Pain, shock and passing out** - Every body part has its own pain. Take too much and you go limp, right where you stand.
 - **Brain damage** - You can survive a headshot, but that will cost you - same for dying. Expect double vision, reversed walking, garbled text, or a finger that pulls the trigger by itself.
@@ -27,6 +27,7 @@ Casualties Unescaped brings the health system of **Casualties: Unknown** to Tark
 - **Weather and temperature** - Raining and sweating make you wet, and being wet makes you cold.
 - **A new effects row** - All effects sit at the bottom of your screen (C:U Style).
 - **Sound and screen effects** - Music and sounds from C:U, along custom VFX to keep you hooked.
+- **And so so much more...**
 
 ### Your body
 
@@ -103,6 +104,6 @@ Remove `BepInEx/plugins/CasualtiesUnescaped`. Keep Effects Manager Framework if 
 
 - **Orsoniks** - For [Casualties: Unknown](https://store.steampowered.com/app/4576490), the game this mod is based on. The sounds, music and screen textures come from it. If you like this mod, go play it!
 - **[Casualties Unknown DB](https://casualtiesunknowndb.com/moodles)** - For the list of moodles.
-- **[NVorbis](https://github.com/NVorbis/NVorbis)** (MIT) - Plays the .ogg files.
+- **[NVorbis](https://github.com/NVorbis/NVorbis)** (MIT) - Plays the .ogg files because I am a fat chud.
 
 {.endtabset}
