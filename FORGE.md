@@ -1,4 +1,4 @@
-![Casualties Unescaped](https://github.com/harmonyzt/CasualtiesUnescaped/blob/main/art/casualties_unescaped_logo_scene.png?raw=true)
+![Casualties Unescaped](https://github.com/harmonyzt/CasualtiesUnescaped/blob/main/art/casualties_unescaped_banner_short.png?raw=true)
 
 ## Casualties Unescaped {.tabset}
 

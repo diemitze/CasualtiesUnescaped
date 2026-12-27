@@ -16,6 +16,7 @@ obj/
 
 /art/*
 !/art/casualties_unescaped_logo_scene.png
+!/art/casualties_unescaped_banner_short.png
 
 /shader/Library/
 /shader/Logs/
