@@ -9,11 +9,6 @@ using UnityEngine;
 
 namespace CasualtiesUnescaped.Patches
 {
-    /// <summary>
-    /// A piece of glass that is still stuck in a window frame checks five times a second whether a body overlaps its
-    /// box. On a real overlap the game first turns that box off, then drops the piece and plays its sound. This only
-    /// looks at the box before and after. The method that plays the sound is left alone on purpose.
-    /// </summary>
     [HarmonyPatch]
     internal static class GlassStayPatch
     {

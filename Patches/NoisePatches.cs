@@ -8,8 +8,7 @@ using UnityEngine;
 namespace CasualtiesUnescaped.Patches
 {
     /// <summary>
-    /// Reports every firearm discharge to the vitals layer. Hearing damage depends
-    /// on distance, whether the shot is your own, and whether you are indoors.
+    /// Reports every firearm discharge to the vitals layer
     /// </summary>
     [HarmonyPatch(typeof(Player.FirearmController), "Shot",
         new[] { typeof(Weapon), typeof(Ammo), typeof(int), typeof(bool) })]

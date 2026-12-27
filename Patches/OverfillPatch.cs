@@ -5,8 +5,7 @@ using HarmonyLib;
 namespace CasualtiesUnescaped.Patches
 {
     /// <summary>
-    /// The energy and hydration numbers of the gear and health screens. Unity itself calls Update, so unlike
-    /// the methods that write the labels it cannot be inlined away.
+    /// The energy and hydration numbers of the gear and health screens
     /// </summary>
     [HarmonyPatch(typeof(HealthParametersPanel), nameof(HealthParametersPanel.Update))]
     internal static class OverfillPatch

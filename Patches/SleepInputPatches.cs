@@ -8,8 +8,7 @@ using Il2CppInterop.Runtime.InteropTypes.Arrays;
 namespace CasualtiesUnescaped.Patches
 {
     /// <summary>
-    /// Shared by the patches below. Every failure means normal input: a player who can move while
-    /// unconscious is a small bug, a player who can never move again is a lost raid.
+    /// Shared by the patches below. Every failure means normal input
     /// </summary>
     internal static class SleepInput
     {

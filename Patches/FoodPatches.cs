@@ -8,9 +8,7 @@ using Il2CppInterop.Runtime.InteropTypes;
 namespace CasualtiesUnescaped.Patches
 {
     /// <summary>
-    /// Counts what the local player eats and drinks. The game cuts every bite to the room left in
-    /// its own bar before calling ChangeEnergy, and skips the call when the bar is full. The food
-    /// effect itself still knows the uncut amounts, so they are read there.
+    /// Counts what the local player eats and drinks.
     /// </summary>
     internal static class FoodHook
     {

@@ -5,10 +5,7 @@ using HarmonyLib;
 
 namespace CasualtiesUnescaped.Patches
 {
-    /// <summary>
-    /// Tarkov only tells listeners how much damage armour took, not whether it stopped the bullet. The damage itself
-    /// knows, so it is looked at just before it is dealt. Nothing is changed.
-    /// </summary>
+
     [HarmonyPatch(typeof(Player), nameof(Player.ApplyDamageInfo))]
     internal static class ArmorHitPatch
     {

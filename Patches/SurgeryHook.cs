@@ -5,8 +5,7 @@ using EFT.InventoryLogic;
 namespace CasualtiesUnescaped.Patches
 {
     /// <summary>
-    /// Follows a surgery kit in use: any medical item that can restore a destroyed body part. Called by the
-    /// patches that also follow meals. Stopping early leaves only the share that was done.
+    /// Follows a surgery kit in use: any medical item that can restore a destroyed body part
     /// </summary>
     internal static class SurgeryHook
     {

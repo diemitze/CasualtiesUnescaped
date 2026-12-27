@@ -6,9 +6,7 @@ using UnityEngine;
 namespace CasualtiesUnescaped.Patches
 {
     /// <summary>
-    /// Slows (or speeds up) Tarkov's own use of energy and hydration for the local player. The game's
-    /// Existence effect counts time up to each bite it takes, so its clock is all that is scaled:
-    /// damage, food, stims and the costs of moodles go through other code.
+    /// Slows (or speeds up) Tarkov's own use of energy and hydration for the local player
     /// </summary>
     [HarmonyPatch(typeof(ActiveHealthController.Existence), nameof(ActiveHealthController.Existence.RegularUpdate))]
     internal static class DrainPatch

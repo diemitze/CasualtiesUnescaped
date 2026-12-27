@@ -5,8 +5,7 @@ using HarmonyLib;
 namespace CasualtiesUnescaped.Patches
 {
     /// <summary>
-    /// A limp fall deals its own damage. Tarkov's damage for the same height, measured when the player is put
-    /// back on the ground, must not come on top. Every failure lets Tarkov's through.
+    /// A limp fall deals its own damage
     /// </summary>
     [HarmonyPatch(typeof(ActiveHealthController), nameof(ActiveHealthController.HandleFall))]
     internal static class FallDamagePatch

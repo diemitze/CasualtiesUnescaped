@@ -4,10 +4,6 @@ using UnityEngine;
 
 namespace CasualtiesUnescaped.Patches
 {
-    /// <summary>
-    /// Barbed wire asks each body part inside it for its share of damage. The game's own small damage, its sound and
-    /// its slowdown stay as they are.
-    /// </summary>
     [HarmonyPatch(typeof(BodyPartCollider), nameof(BodyPartCollider.ProceedBarb))]
     internal static class WirePatch
     {

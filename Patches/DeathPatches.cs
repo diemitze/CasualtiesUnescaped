@@ -6,8 +6,7 @@ using HarmonyLib;
 namespace CasualtiesUnescaped.Patches
 {
     /// <summary>
-    /// Stops the local player's death so that <see cref="CuDying"/> can take over. Runs last, and leaves a
-    /// death that another mod already cancelled alone. Every failure lets the death through.
+    /// Stops the local player's death so that <see cref="CuDying"/> can take over
     /// </summary>
     [HarmonyPatch(typeof(ActiveHealthController), nameof(ActiveHealthController.Kill))]
     internal static class KillPatch
@@ -71,8 +70,7 @@ namespace CasualtiesUnescaped.Patches
     }
 
     /// <summary>
-    /// Bleeding takes blood instead of health. The game's bleeding effects hurt through this one method, once
-    /// per health loop, so scaling it leaves their icons, energy loss and treatment untouched.
+    /// Bleeding takes blood instead of health
     /// </summary>
     [HarmonyPatch(typeof(ActiveHealthController.Bleeding), nameof(ActiveHealthController.Bleeding.BleedHealth))]
     internal static class BleedDamagePatch
