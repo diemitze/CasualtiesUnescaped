@@ -3,14 +3,13 @@ using System;
 namespace CasualtiesUnescaped.Coop
 {
     /// <summary>
-    /// The sounds a body makes, which others can hear. Sent as a place in this list, so only ever add at the end.
-    /// Music, moods and ringing ears are in your own head and stay there.
+    /// The sounds a body makes, which others can hear
     /// </summary>
     internal static class CuSounds
     {
         internal static readonly string[] Shared =
         {
-            "vomit1.ogg", "vomit2.ogg", "vomitwarning.ogg", "bloodvomitwarning.ogg",
+            "vomit1.ogg", "vomit2.ogg",
             "bodyFall1.ogg", "bodyFall2.ogg", "bodyFall3.ogg", "bodyFall4.ogg", "bodyFall5.ogg",
             "BoneBreak1.ogg", "BoneBreak2.ogg", "BoneBreak3.ogg", "dislocation.ogg",
             "glass.ogg", "glassshard.ogg", "stretch.ogg"
