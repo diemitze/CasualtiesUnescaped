@@ -4,8 +4,6 @@
 
 ### Overview
 
-Casualties Unescaped brings the health system of **Casualties: Unknown** to Tarkov - of course, with sprinkles on top (just how I like).
-
 > **WARNING: This mod contains flashing images, sensory overload and complete misery.**
 > 
 > Flashing icons, sudden sound cues, drug use, vomiting and hopelessness also persists in this mod.
@@ -13,6 +11,8 @@ Casualties Unescaped brings the health system of **Casualties: Unknown** to Tark
 > Most of it can be turned down or off, see the **Settings** tab before your first raid. Or, do not download this.
 
 {.is-danger}
+
+Casualties Unescaped brings the health system of **Casualties: Unknown** to Tarkov - of course, with sprinkles on top (just how I like).
 
 #### ![](https://github.com/harmonyzt/CasualtiesUnescaped/blob/main/Resources/Icons/lastleg.png?raw=true) Features
 
