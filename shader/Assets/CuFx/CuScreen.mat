@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CuScreen
+  m_Shader: {fileID: 4800000, guid: 5157b8ca63f19d74b93717ff11bbe83b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BrainTex:
+        m_Texture: {fileID: 2800000, guid: dc22afd8e013b494cb66cc9fc5f636a4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DirtTex:
+        m_Texture: {fileID: 2800000, guid: 812c5ef3fb4831242b186d739ddbff8b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _IceOverlay:
+        m_Texture: {fileID: 2800000, guid: c63268e55be0dd34899082a98c83e07b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MoodOverlay:
+        m_Texture: {fileID: 2800000, guid: 2a7d1c217f8714a4a82bb7a0e63296da, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PainGrain:
+        m_Texture: {fileID: 2800000, guid: ba503ace2636c5a4fac3f5c4ec443e9a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PainImage:
+        m_Texture: {fileID: 2800000, guid: 49477d91d09e2784eb4d38bc9b6445c5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PainNoise:
+        m_Texture: {fileID: 2800000, guid: f52cb553e15e0cb4e8125cae1345f531, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SleepVignette:
+        m_Texture: {fileID: 2800000, guid: ef2c9f2dfa9466041bdce16c88dc391e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WarpMask:
+        m_Texture: {fileID: 2800000, guid: 1c2377090ab6dbc43946d74da53b8ded, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Aberration: 0
+    - _Black: 0
+    - _Blind: 0
+    - _Blur: 0
+    - _Damage: 0
+    - _Dim: 0
+    - _Dirt: 0
+    - _Distort: 0
+    - _Double: 0
+    - _EyesClosed: 0
+    - _Frost: 0
+    - _Heat: 0
+    - _Insanity: 0
+    - _Pain: 0
+    - _PainWarp: 0
+    - _PainZoom: 16
+    - _Saturation: 1
+    - _Sickness: 0
+    - _Sight: 15
+    - _Strength: 1
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

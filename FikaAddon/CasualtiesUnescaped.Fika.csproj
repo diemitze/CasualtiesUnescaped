@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>CasualtiesUnescaped.Fika</AssemblyName>
+    <RootNamespace>CasualtiesUnescaped.Fika</RootNamespace>
+    <Version>0.24.0</Version>
+    <DebugType>none</DebugType>
+    <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..</GameRoot>
+    <Core>$(GameRoot)\BepInEx\core</Core>
+    <Interop>$(GameRoot)\BepInEx\interop</Interop>
+    <Plugins>$(GameRoot)\BepInEx\plugins</Plugins>
+    <!-- Fika.Core.dll to build against. Override with -p:FikaCore=path when Fika is not installed here. -->
+    <FikaCore Condition="'$(FikaCore)' == ''">$(Plugins)\Fika\Fika.Core.dll</FikaCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CasualtiesUnescaped.csproj" Private="false" AdditionalProperties="SkipPluginCopy=true" />
+    <Reference Include="Fika.Core" HintPath="$(FikaCore)" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(Core)\0Harmony.dll" Private="false" />
+    <Reference Include="BepInEx.Core" HintPath="$(Core)\BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(Core)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(Core)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(Interop)\*.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Only next to an installed Fika: without it BepInEx would complain about a missing dependency at every start. -->
+  <Target Name="DeployToPlugins" AfterTargets="Build"
+          Condition="'$(SkipPluginCopy)' != 'true' And Exists('$(Plugins)\Fika\Fika.Core.dll')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Plugins)\CasualtiesUnescaped" />
+  </Target>
+</Project>

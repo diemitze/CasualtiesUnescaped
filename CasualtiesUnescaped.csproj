@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>CasualtiesUnescaped</AssemblyName>
+    <RootNamespace>CasualtiesUnescaped</RootNamespace>
+    <Version>0.24.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <!-- SPT 5.0 root. This project lives in <GameRoot>\dev\CasualtiesUnescaped. -->
+    <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildThisFileDirectory)..\..</GameRoot>
+    <Core>$(GameRoot)\BepInEx\core</Core>
+    <Interop>$(GameRoot)\BepInEx\interop</Interop>
+    <Plugins>$(GameRoot)\BepInEx\plugins</Plugins>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(Core)\0Harmony.dll" Private="false" />
+    <Reference Include="BepInEx.Core" HintPath="$(Core)\BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(Core)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(Core)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="AnimationSystem.Types" HintPath="$(Interop)\AnimationSystem.Types.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(Interop)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(Interop)\Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="Comfort" HintPath="$(Interop)\Comfort.dll" Private="false" />
+    <Reference Include="CoreServices" HintPath="$(Interop)\CoreServices.dll" Private="false" />
+    <Reference Include="Diz.Binding" HintPath="$(Interop)\Diz.Binding.dll" Private="false" />
+    <Reference Include="Il2Cppmscorlib" HintPath="$(Interop)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="PlayerEnums" HintPath="$(Interop)\PlayerEnums.dll" Private="false" />
+    <Reference Include="Sirenix.Serialization" HintPath="$(Interop)\Sirenix.Serialization.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(Interop)\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.AssetBundleModule" HintPath="$(Interop)\UnityEngine.AssetBundleModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AudioModule" HintPath="$(Interop)\UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(Interop)\UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AIModule" HintPath="$(Interop)\UnityEngine.AIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Interop)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(Interop)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine.AnimationModule" HintPath="$(Interop)\UnityEngine.AnimationModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(Interop)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(Interop)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ScreenCaptureModule" HintPath="$(Interop)\UnityEngine.ScreenCaptureModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(Interop)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(Interop)\UnityEngine.UIModule.dll" Private="false" />
+    <!-- Decodes the .ogg soundtrack. Ships next to the plugin. -->
+    <Reference Include="NVorbis" HintPath="Libs\NVorbis.dll" Private="true" />
+    <!-- The installed plugin, so this always builds against the API the game will load. -->
+    <Reference Include="EFTEffectManager" HintPath="$(Plugins)\EFTEffectManager.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- The Unity project of the screen shader is not part of the plugin. -->
+  <ItemGroup>
+    <Compile Remove="shader\**" />
+    <EmbeddedResource Remove="shader\**" />
+    <None Remove="shader\**" />
+    <!-- Its own project, only for games with Fika. -->
+    <Compile Remove="FikaAddon\**" />
+    <EmbeddedResource Remove="FikaAddon\**" />
+    <None Remove="FikaAddon\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Resources\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Deploy dll + Resources next to the plugin. Skip with -p:SkipPluginCopy=true. -->
+  <Target Name="DeployToPlugins" AfterTargets="Build"
+          Condition="'$(SkipPluginCopy)' != 'true' And Exists('$(Plugins)')">
+    <ItemGroup>
+      <CuResourceFiles Include="Resources\**\*" />
+      <CuLibFiles Include="Libs\*" />
+    </ItemGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Plugins)\CasualtiesUnescaped" />
+    <Copy SourceFiles="@(CuLibFiles)" DestinationFolder="$(Plugins)\CasualtiesUnescaped" />
+    <Copy SourceFiles="@(CuResourceFiles)"
+          DestinationFiles="@(CuResourceFiles->'$(Plugins)\CasualtiesUnescaped\Resources\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>
