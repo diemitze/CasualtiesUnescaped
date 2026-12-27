@@ -23,7 +23,7 @@ Casualties Unescaped brings the health system of **Casualties: Unknown** to Tark
 - **Mood and trauma** - Bodies, hunger, pain and explosions affect your mood, too. A good meal, something sweet or a nearby extract should make up for it.
 - **Sleep** - You get tired, and you can take a nap in the middle of a raid. Indoors, preferably.
 - **Drugs with consequences** - Tolerance, withdrawal, overdoses and consequences.
-- **Drunkenness and hangovers** - Less pain and a better mood, but of course, with
+- **Drunkenness and hangovers** - Less pain and a better mood, but of course, with its cons.
 - **Weather and temperature** - Raining and sweating make you wet, and being wet makes you cold.
 - **A new effects row** - All effects sit at the bottom of your screen (C:U Style).
 - **Sound and screen effects** - Music and sounds from C:U, along custom VFX to keep you hooked.
