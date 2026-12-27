@@ -50,6 +50,8 @@ namespace CasualtiesUnescaped
         private const float ShotNear = 25f;
         private const float ShotFar = 60f;
         private const int FlybyRolloff = 20;
+        private const float ShotAdrenaline = 25f;
+        private const float ShotRushDelay = 1f;
 
         private const string RingSound = "tinnitus.ogg";
         private const float RingVolume = 0.5f;
@@ -79,6 +81,7 @@ namespace CasualtiesUnescaped
         private int _bursts;
         private Vector3 _shotFrom;
         private bool _shotLands;
+        private float _rushIn;
         private FlyingBulletSoundPlayer _flyby;
 
         internal CuBrainFits(CuConfig config, ManualLogSource log, CuVitals vitals)
@@ -129,6 +132,16 @@ namespace CasualtiesUnescaped
             _sinceSpeech += deltaTime;
             _flash.Tick(true);
 
+            // The fit is over before the rush sets in, so it has its own clock.
+            if (_rushIn > 0f)
+            {
+                _rushIn -= deltaTime;
+                if (_rushIn <= 0f)
+                {
+                    _vitals.AddAdrenaline(ShotAdrenaline);
+                }
+            }
+
             if (!free)
             {
                 _queue.Clear();
@@ -166,6 +179,7 @@ namespace CasualtiesUnescaped
             ReleaseTrigger();
             _queue.Clear();
             _rollTimer = 0f;
+            _rushIn = 0f;
             Finish();
             _flash.End();
         }
@@ -454,6 +468,7 @@ namespace CasualtiesUnescaped
 
                 PlayOptions options = PlayOptions.Default;
                 MonoBehaviourSingleton<BetterAudio>.Instance.PlayAtPoint(_shotFrom, bank, ref options);
+                _rushIn = ShotRushDelay;
             }
             catch (Exception exception)
             {
